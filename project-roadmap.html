@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarkari Jobs Aggregator — Project Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: #1e1e2e;
+    --accent1: #ff6b35;
+    --accent2: #00d4ff;
+    --accent3: #a855f7;
+    --accent4: #22c55e;
+    --accent5: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated bg grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,53,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,53,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: var(--accent1);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* PHASE TIMELINE */
+  .timeline {
+    position: relative;
+    margin-bottom: 60px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent1), var(--accent2), var(--accent3), var(--accent4), var(--accent5), var(--accent1));
+  }
+
+  .phase {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .phase:nth-child(1) { animation-delay: 0.1s; }
+  .phase:nth-child(2) { animation-delay: 0.2s; }
+  .phase:nth-child(3) { animation-delay: 0.3s; }
+  .phase:nth-child(4) { animation-delay: 0.4s; }
+  .phase:nth-child(5) { animation-delay: 0.5s; }
+  .phase:nth-child(6) { animation-delay: 0.6s; }
+  .phase:nth-child(7) { animation-delay: 0.7s; }
+
+  .phase.right {
+    flex-direction: row-reverse;
+  }
+
+  .phase-content {
+    flex: 1;
+    max-width: calc(50% - 40px);
+  }
+
+  .phase.right .phase-content {
+    text-align: right;
+  }
+
+  .phase-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    min-width: 60px;
+  }
+
+  .phase-dot {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid;
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .phase-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .phase.right .phase-header {
+    flex-direction: row-reverse;
+  }
+
+  .phase-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .phase-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .phase-duration {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .phase.right .phase-duration {
+    text-align: right;
+  }
+
+  .task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .phase.right .task-list {
+    align-items: flex-end;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .phase.right .task-item {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .task-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .phase.right .tech-tags {
+    justify-content: flex-end;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid;
+    opacity: 0.8;
+  }
+
+  /* Phase colors */
+  .p1 { --c: #ff6b35; }
+  .p2 { --c: #ff6b35; }
+  .p3 { --c: #00d4ff; }
+  .p4 { --c: #00d4ff; }
+  .p5 { --c: #a855f7; }
+  .p6 { --c: #22c55e; }
+  .p7 { --c: #f59e0b; }
+
+  .phase-card { border-color: color-mix(in srgb, var(--c) 20%, var(--border)); }
+  .phase-card:hover { border-color: color-mix(in srgb, var(--c) 50%, var(--border)); }
+  .phase-dot { border-color: var(--c); color: var(--c); box-shadow: 0 0 20px color-mix(in srgb, var(--c) 30%, transparent); }
+  .phase-num { background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+  .task-dot { background: var(--c); }
+  .tag { border-color: color-mix(in srgb, var(--c) 30%, transparent); color: var(--c); background: color-mix(in srgb, var(--c) 5%, transparent); }
+
+  /* ARCHITECTURE DIAGRAM */
+  .arch-section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease 0.8s both;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .arch-flow {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    overflow-x: auto;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 24px;
+    flex-wrap: nowrap;
+    min-width: 700px;
+  }
+
+  .flow-row:last-child { margin-bottom: 0; }
+
+  .flow-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    width: 90px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 16px;
+  }
+
+  .flow-nodes {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+  }
+
+  .flow-node {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow.down {
+    display: flex;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 24px;
+    margin: 4px 0 4px 90px;
+  }
+
+  /* DATA SOURCES GRID */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease 0.9s both;
+  }
+
+  .source-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .source-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,107,53,0.4);
+  }
+
+  .source-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .source-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .source-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* TECH STACK */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease 1s both;
+  }
+
+  .stack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stack-layer {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .stack-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stack-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* WEEK PLAN */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s ease 1.1s both;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .day-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .day-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .day-tasks {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .timeline::before { left: 26px; }
+    .phase, .phase.right { flex-direction: column; }
+    .phase-content, .phase.right .phase-content {
+      max-width: 100%;
+      text-align: left;
+    }
+    .phase.right .phase-header { flex-direction: row; }
+    .phase.right .phase-duration { text-align: left; }
+    .phase.right .task-list { align-items: flex-start; }
+    .phase.right .task-item { flex-direction: row; text-align: left; }
+    .phase.right .tech-tags { justify-content: flex-start; }
+    .phase-center { flex-direction: row; min-width: auto; }
+    .week-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">SYSTEM ENGINEER PROJECT ROADMAP</div>
+    <h1>Sarkari Jobs<br><span>Aggregator Platform</span></h1>
+    <p>A complete roadmap from zero to production — web scraping, automation, database, API, and frontend in one system.</p>
+  </div>
+
+  <!-- WEEK PLAN -->
+  <div class="arch-section">
+    <div class="section-title">Week 1 — Sprint Plan</div>
+    <div class="section-sub">// YOUR IMMEDIATE 7-DAY FOCUS</div>
+    <div class="week-grid">
+      <div class="day-card" style="border-color:rgba(255,107,53,0.4)">
+        <div class="day-num">DAY 01</div>
+        <div class="day-title" style="color:#ff6b35">Environment + First Scraper</div>
+        <div class="day-tasks">Install tools<br>Inspect HTML<br>Scrape 1 site<br>Save to CSV</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(255,107,53,0.4)">
+        <div class="day-num">DAY 02</div>
+        <div class="day-title" style="color:#ff6b35">Multi-Source Scraping</div>
+        <div class="day-tasks">3–5 sites<br>RSS feeds<br>Error handling<br>Combined CSV</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(0,212,255,0.4)">
+        <div class="day-num">DAY 03</div>
+        <div class="day-title" style="color:#00d4ff">PostgreSQL Setup</div>
+        <div class="day-tasks">Create DB<br>Design schema<br>Insert data<br>Dedup logic</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(0,212,255,0.4)">
+        <div class="day-num">DAY 04</div>
+        <div class="day-title" style="color:#00d4ff">Automation</div>
+        <div class="day-tasks">Scheduler<br>Run every 6hrs<br>Logging<br>Error retries</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(168,85,247,0.4)">
+        <div class="day-num">DAY 05</div>
+        <div class="day-title" style="color:#a855f7">FastAPI Backend</div>
+        <div class="day-tasks">3 endpoints<br>GET /jobs<br>Filters<br>Pagination</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(34,197,94,0.4)">
+        <div class="day-num">DAY 06</div>
+        <div class="day-title" style="color:#22c55e">Basic Frontend</div>
+        <div class="day-tasks">HTML page<br>Fetch from API<br>Job table<br>Search bar</div>
+      </div>
+      <div class="day-card" style="border-color:rgba(245,158,11,0.4)">
+        <div class="day-num">DAY 07</div>
+        <div class="day-title" style="color:#f59e0b">Polish + GitHub</div>
+        <div class="day-tasks">Clean code<br>Write README<br>Push to GitHub<br>Test end-to-end</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE FLOW -->
+  <div class="arch-section">
+    <div class="section-title">System Architecture</div>
+    <div class="section-sub">// HOW DATA FLOWS THROUGH YOUR SYSTEM</div>
+    <div class="arch-flow">
+
+      <div class="flow-row">
+        <div class="flow-label">SOURCES</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.4);color:#ff6b35">Govt Sites<br><small>SSC, UPSC, IBPS</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.4);color:#ff6b35">RSS Feeds<br><small>News portals</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.4);color:#ff6b35">Free APIs<br><small>data.gov.in</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.4);color:#ff6b35">PDF Docs<br><small>Notifications</small></div>
+        </div>
+      </div>
+
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-row">
+        <div class="flow-label">SCRAPER</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.4);color:#00d4ff;flex:1">Scrapy / Requests + BeautifulSoup — Multi-source scraper with error handling, retries, and duplicate detection</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-row">
+        <div class="flow-label">PROCESS</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.4);color:#a855f7">Clean Data<br><small>Pandas</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.4);color:#a855f7">Categorize<br><small>Railway/Bank/SSC</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.4);color:#a855f7">Dedup Check<br><small>URL hash</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.4);color:#a855f7">Validate<br><small>Date, fields</small></div>
+        </div>
+      </div>
+
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-row">
+        <div class="flow-label">STORE</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.4);color:#22c55e;flex:1">PostgreSQL 16 — Tables: jobs, categories, sources, logs — Indexes on category, date, source</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-row">
+        <div class="flow-label">SERVE</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:#f59e0b">FastAPI<br><small>REST API</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:#f59e0b">Redis Cache<br><small>Fast responses</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:#f59e0b">Frontend<br><small>React/Next.js</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:#f59e0b">Users<br><small>Web + Mobile</small></div>
+        </div>
+      </div>
+
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-row">
+        <div class="flow-label">AUTOMATE</div>
+        <div class="flow-nodes">
+          <div class="flow-node" style="background:rgba(100,116,139,0.1);border-color:rgba(100,116,139,0.4);color:#94a3b8">Celery + Redis<br><small>Task queue</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(100,116,139,0.1);border-color:rgba(100,116,139,0.4);color:#94a3b8">Cron Jobs<br><small>Every 6 hrs</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node" style="background:rgba(100,116,139,0.1);border-color:rgba(100,116,139,0.4);color:#94a3b8">Log Monitor<br><small>Errors + alerts</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE TIMELINE -->
+  <div class="arch-section">
+    <div class="section-title">Full Project Phases</div>
+    <div class="section-sub">// LONG TERM ROADMAP BEYOND WEEK 1</div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- Phase 1 -->
+    <div class="phase p1">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 01</span>
+            <span class="phase-title">Foundation & First Scraper</span>
+          </div>
+          <div class="phase-duration">⏱ Week 1 — Days 1-2</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Setup Python environment and VS Code</li>
+            <li class="task-item"><span class="task-dot"></span>Learn HTML inspection via browser DevTools</li>
+            <li class="task-item"><span class="task-dot"></span>Scrape rojgarresult.com latest jobs section</li>
+            <li class="task-item"><span class="task-dot"></span>Multi-level scraping — list page + detail page</li>
+            <li class="task-item"><span class="task-dot"></span>Pull 5+ RSS feeds (Employment News, Jagran Josh)</li>
+            <li class="task-item"><span class="task-dot"></span>Save everything to combined CSV file</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">requests</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">feedparser</span>
+            <span class="tag">pandas</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">01</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase p2 right">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 02</span>
+            <span class="phase-title">Database + Storage</span>
+          </div>
+          <div class="phase-duration">⏱ Week 1 — Day 3</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Design PostgreSQL schema with proper tables</li>
+            <li class="task-item"><span class="task-dot"></span>Tables: jobs, categories, sources, scrape_logs</li>
+            <li class="task-item"><span class="task-dot"></span>Add indexes on category, last_date, source_name</li>
+            <li class="task-item"><span class="task-dot"></span>Connect Python scraper to PostgreSQL via SQLAlchemy</li>
+            <li class="task-item"><span class="task-dot"></span>Implement ON CONFLICT DO NOTHING for deduplication</li>
+            <li class="task-item"><span class="task-dot"></span>Write insert + query functions</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">PostgreSQL 16</span>
+            <span class="tag">SQLAlchemy</span>
+            <span class="tag">psycopg2</span>
+            <span class="tag">SQL indexes</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">02</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase p3">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 03</span>
+            <span class="phase-title">Automation Pipeline</span>
+          </div>
+          <div class="phase-duration">⏱ Week 1 — Day 4</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Wrap all scrapers in one master runner function</li>
+            <li class="task-item"><span class="task-dot"></span>Add schedule library — run every 6 hours</li>
+            <li class="task-item"><span class="task-dot"></span>Implement logging to file — success, errors, counts</li>
+            <li class="task-item"><span class="task-dot"></span>Add retry logic — if scrape fails, try again after 5 min</li>
+            <li class="task-item"><span class="task-dot"></span>Rate limiting — 2 second delay between requests</li>
+            <li class="task-item"><span class="task-dot"></span>Test full automated run end to end</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">schedule</span>
+            <span class="tag">logging</span>
+            <span class="tag">try/except</span>
+            <span class="tag">time.sleep</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">03</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase p4 right">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 04</span>
+            <span class="phase-title">REST API with FastAPI</span>
+          </div>
+          <div class="phase-duration">⏱ Week 1 — Day 5 + Post Week</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Build GET /jobs — paginated job listings</li>
+            <li class="task-item"><span class="task-dot"></span>Build GET /jobs?category=railway — filtered results</li>
+            <li class="task-item"><span class="task-dot"></span>Build GET /jobs/{id} — single job detail</li>
+            <li class="task-item"><span class="task-dot"></span>Add search endpoint — GET /jobs?search=SSC CGL</li>
+            <li class="task-item"><span class="task-dot"></span>Add Pydantic models for response validation</li>
+            <li class="task-item"><span class="task-dot"></span>Auto-generated API docs at /docs</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">Uvicorn</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">REST</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">04</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase p5">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 05</span>
+            <span class="phase-title">Scale Scrapers with Scrapy</span>
+          </div>
+          <div class="phase-duration">⏱ Month 2</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Migrate from requests to Scrapy framework</li>
+            <li class="task-item"><span class="task-dot"></span>Build spiders for 20+ government sites</li>
+            <li class="task-item"><span class="task-dot"></span>Add Selenium for JavaScript-heavy sites</li>
+            <li class="task-item"><span class="task-dot"></span>PDF extraction with pdfplumber for notifications</li>
+            <li class="task-item"><span class="task-dot"></span>Scrapy pipelines — clean → validate → store</li>
+            <li class="task-item"><span class="task-dot"></span>User-agent rotation to avoid blocks</li>
+            <li class="task-item"><span class="task-dot"></span>Upgrade to Celery + Redis for task queue</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">Scrapy</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">pdfplumber</span>
+            <span class="tag">Celery</span>
+            <span class="tag">Redis</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">05</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 6 -->
+    <div class="phase p6 right">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 06</span>
+            <span class="phase-title">Production Frontend</span>
+          </div>
+          <div class="phase-duration">⏱ Month 3</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Build Next.js frontend with SSR for SEO</li>
+            <li class="task-item"><span class="task-dot"></span>Pages: Home, Latest Jobs, Results, Admit Cards</li>
+            <li class="task-item"><span class="task-dot"></span>Category pages — Railway, Banking, SSC, State</li>
+            <li class="task-item"><span class="task-dot"></span>Search with filters — category, date, state</li>
+            <li class="task-item"><span class="task-dot"></span>Email alert subscription for new jobs</li>
+            <li class="task-item"><span class="task-dot"></span>Mobile responsive design</li>
+            <li class="task-item"><span class="task-dot"></span>SEO optimization — meta tags, sitemap, robots.txt</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">React</span>
+            <span class="tag">Tailwind</span>
+            <span class="tag">SEO</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">06</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+    <!-- Phase 7 -->
+    <div class="phase p7">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-num">PHASE 07</span>
+            <span class="phase-title">Deploy + Monitor</span>
+          </div>
+          <div class="phase-duration">⏱ Month 4</div>
+          <ul class="task-list">
+            <li class="task-item"><span class="task-dot"></span>Deploy backend on VPS — DigitalOcean or AWS EC2</li>
+            <li class="task-item"><span class="task-dot"></span>Deploy frontend on Vercel (free tier)</li>
+            <li class="task-item"><span class="task-dot"></span>Setup Nginx as reverse proxy</li>
+            <li class="task-item"><span class="task-dot"></span>SSL certificate with Let's Encrypt</li>
+            <li class="task-item"><span class="task-dot"></span>Setup cron jobs on server with PM2</li>
+            <li class="task-item"><span class="task-dot"></span>Monitoring with Grafana + Prometheus</li>
+            <li class="task-item"><span class="task-dot"></span>Alert if scraper fails or DB goes down</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Nginx</span>
+            <span class="tag">PM2</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Grafana</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center">
+        <div class="phase-dot">07</div>
+      </div>
+      <div class="phase-content"></div>
+    </div>
+
+  </div>
+
+  <!-- DATA SOURCES -->
+  <div class="arch-section">
+    <div class="section-title">Data Sources</div>
+    <div class="section-sub">// WHERE YOUR DATA COMES FROM</div>
+    <div class="sources-grid">
+      <div class="source-card">
+        <div class="source-icon">🏛️</div>
+        <div class="source-name">SSC Official</div>
+        <div class="source-type">SCRAPE — ssc.gov.in</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🚂</div>
+        <div class="source-name">Indian Railway RRB</div>
+        <div class="source-type">SCRAPE — rrbcdg.gov.in</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🏦</div>
+        <div class="source-name">IBPS</div>
+        <div class="source-type">SCRAPE — ibps.in</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📰</div>
+        <div class="source-name">Employment News</div>
+        <div class="source-type">RSS FEED</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📋</div>
+        <div class="source-name">UPSC</div>
+        <div class="source-type">SCRAPE — upsc.gov.in</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🗂️</div>
+        <div class="source-name">Rojgar Result</div>
+        <div class="source-type">SCRAPE — rojgarresult.com</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🌐</div>
+        <div class="source-name">data.gov.in</div>
+        <div class="source-type">FREE API</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📱</div>
+        <div class="source-name">Jagran Josh</div>
+        <div class="source-type">RSS FEED</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🏛️</div>
+        <div class="source-name">State Portals</div>
+        <div class="source-type">SCRAPE — UPPSC, MPSC+</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">📄</div>
+        <div class="source-name">PDF Notifications</div>
+        <div class="source-type">EXTRACT — pdfplumber</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">✈️</div>
+        <div class="source-name">Telegram Channels</div>
+        <div class="source-type">API — Telethon</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon">🔍</div>
+        <div class="source-name">Google CSE</div>
+        <div class="source-type">API — 100/day free</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="arch-section">
+    <div class="section-title">Full Tech Stack</div>
+    <div class="section-sub">// EVERY TOOL YOU'LL USE</div>
+    <div class="stack-grid">
+      <div class="stack-card" style="border-color:rgba(255,107,53,0.3)">
+        <div class="stack-layer" style="color:#ff6b35">SCRAPING</div>
+        <div class="stack-name">requests</div>
+        <div class="stack-desc">Fetch HTML from any URL</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(255,107,53,0.3)">
+        <div class="stack-layer" style="color:#ff6b35">SCRAPING</div>
+        <div class="stack-name">BeautifulSoup</div>
+        <div class="stack-desc">Parse and extract from HTML</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(255,107,53,0.3)">
+        <div class="stack-layer" style="color:#ff6b35">SCRAPING</div>
+        <div class="stack-name">Scrapy</div>
+        <div class="stack-desc">Full scraping framework at scale</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(255,107,53,0.3)">
+        <div class="stack-layer" style="color:#ff6b35">SCRAPING</div>
+        <div class="stack-name">Selenium</div>
+        <div class="stack-desc">JavaScript-rendered pages</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(255,107,53,0.3)">
+        <div class="stack-layer" style="color:#ff6b35">SCRAPING</div>
+        <div class="stack-name">feedparser</div>
+        <div class="stack-desc">Parse RSS/Atom feeds</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(0,212,255,0.3)">
+        <div class="stack-layer" style="color:#00d4ff">DATABASE</div>
+        <div class="stack-name">PostgreSQL 16</div>
+        <div class="stack-desc">Main production database</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(0,212,255,0.3)">
+        <div class="stack-layer" style="color:#00d4ff">DATABASE</div>
+        <div class="stack-name">SQLAlchemy</div>
+        <div class="stack-desc">Python ORM for PostgreSQL</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(0,212,255,0.3)">
+        <div class="stack-layer" style="color:#00d4ff">DATABASE</div>
+        <div class="stack-name">Redis</div>
+        <div class="stack-desc">Caching + task queue broker</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(168,85,247,0.3)">
+        <div class="stack-layer" style="color:#a855f7">AUTOMATION</div>
+        <div class="stack-name">Celery</div>
+        <div class="stack-desc">Distributed task queue</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(168,85,247,0.3)">
+        <div class="stack-layer" style="color:#a855f7">AUTOMATION</div>
+        <div class="stack-name">schedule</div>
+        <div class="stack-desc">Simple job scheduling</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(34,197,94,0.3)">
+        <div class="stack-layer" style="color:#22c55e">BACKEND</div>
+        <div class="stack-name">FastAPI</div>
+        <div class="stack-desc">High performance REST API</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(34,197,94,0.3)">
+        <div class="stack-layer" style="color:#22c55e">BACKEND</div>
+        <div class="stack-name">Pydantic</div>
+        <div class="stack-desc">Data validation models</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(245,158,11,0.3)">
+        <div class="stack-layer" style="color:#f59e0b">FRONTEND</div>
+        <div class="stack-name">Next.js</div>
+        <div class="stack-desc">React with SSR for SEO</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(245,158,11,0.3)">
+        <div class="stack-layer" style="color:#f59e0b">DEPLOY</div>
+        <div class="stack-name">Docker</div>
+        <div class="stack-desc">Containerize everything</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(245,158,11,0.3)">
+        <div class="stack-layer" style="color:#f59e0b">DEPLOY</div>
+        <div class="stack-name">Nginx</div>
+        <div class="stack-desc">Reverse proxy + SSL</div>
+      </div>
+      <div class="stack-card" style="border-color:rgba(100,116,139,0.3)">
+        <div class="stack-layer">MONITOR</div>
+        <div class="stack-name">Grafana</div>
+        <div class="stack-desc">Dashboard + alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center; color: var(--muted); font-family:'Space Mono',monospace; font-size:11px; padding-top:20px; border-top:1px solid var(--border);">
+    START WITH PHASE 01 → BUILD SMALL → EXPAND GRADUALLY → DEPLOY WITH CONFIDENCE
+  </div>
+
+</div>
+</body>
+</html>
